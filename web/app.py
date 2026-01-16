@@ -1,3 +1,4 @@
+from assignments.api import router as assignments_router
 from fastapi import FastAPI, Request, Form, HTTPException
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
@@ -5,6 +6,7 @@ from fastapi.templating import Jinja2Templates
 import sys
 import os
 from pathlib import Path
+
 
 # Получаем абсолютный путь к текущей папке web
 BASE_DIR = Path(__file__).parent
@@ -57,7 +59,9 @@ app = FastAPI(
     description="Веб-интерфейс управления средами разработки",
     version="1.0.0"
 )
-
+# Подключаем роутер заданий
+app.include_router(assignments_router, prefix="/assignments", tags=["assignments"])
+print("✅ Роутер системы заданий подключен")
 # Настройка путей к шаблонам и статическим файлам
 templates_dir = BASE_DIR / "templates"
 static_dir = BASE_DIR / "static"
